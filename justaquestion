@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💗 Valentine 💗</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: pink;
+    overflow: hidden;
+    text-align: center;
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+    opacity: 1;
+    transition: opacity 1s;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+.container {
+    display: none;
+    padding-top: 100px;
+}
+
+h1 {
+    color: #ff2f92;
+    font-size: 2.5em;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 1.1em;
+    margin: 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    position: relative;
+}
+
+.yes {
+    background: #ff2f92;
+    color: white;
+}
+
+.no {
+    background: white;
+    color: #ff2f92;
+    border: 2px solid #ff2f92;
+    position: absolute;
+}
+
+.page2 {
+    display: none;
+    padding-top: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container" id="page1">
+    <h1>Okay listen 😳</h1>
+    <p>I’ve been thinking...</p>
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <button class="yes" onclick="goToPage2()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙄</button>
+</div>
+
+<div class="page2" id="page2">
+    <h1>YAYYY 🥰</h1>
+    <p>You just made my whole day 💗</p>
+    <p>Valentine’s with you is all I wanted 😌</p>
+    <p>🌹🍫💞</p>
+</div>
+
+<script>
+const heartContainer = document.getElementById("hearts");
+
+// Create hearts
+for (let i = 0; i < 160; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.fontSize = (16 + Math.random() * 30) + "px";
+    heartContainer.appendChild(heart);
+}
+
+// Tap to remove hearts
+document.body.addEventListener("click", () => {
+    document.querySelectorAll(".heart").forEach(h => h.style.opacity = 0);
+    setTimeout(() => {
+        heartContainer.style.display = "none";
+        document.getElementById("page1").style.display = "block";
+        moveNoButton();
+    }, 1000);
+}, { once: true });
+
+// Moving NO button
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+function goToPage2() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
